@@ -2212,3 +2212,98 @@ html { scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) {
   .pub-cover, .pub-item { transition: none; }
 }
+/* ===== PAYMENT: CLASSIC ACADEMIC STYLE ===== */
+.pay {
+  --ox: #002147;
+  --gold: #b8934a;
+  position: relative;
+  padding: 90px 0;
+  background: linear-gradient(180deg, #f8f6f0, #ffffff);
+  border-top: 4px solid var(--ox);
+}
+.pay::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.pay-head { text-align: center; margin-bottom: 46px; }
+.pay-kicker { font-size: .78rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+.pay-head h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 700;
+  color: var(--ox); margin: 10px 0 14px;
+}
+.pay-rule { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold); }
+.pay-rule::before, .pay-rule::after { content: ""; width: 90px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.pay-rule::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.pay-sub { max-width: 540px; margin: 18px auto 0; font-family: Georgia, serif; font-style: italic; color: #475569; line-height: 1.8; }
+
+.pay-group {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--ox); font-weight: 700;
+  margin: 0 0 20px; padding-bottom: 10px;
+  border-bottom: 1px solid rgba(184, 147, 74, .5);
+}
+.pay-group i { color: var(--gold); margin-right: 10px; }
+
+.pay-card {
+  --brand: var(--ox);
+  height: 100%;
+  background: #fff;
+  padding: 24px 26px;
+  border: 1px solid rgba(0, 33, 71, .12);
+  border-top: 5px solid var(--brand);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, .08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.pay-card:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(0, 33, 71, .16); }
+.pay-card.bkash { --brand: #e2136e; }
+.pay-card.nagad { --brand: #f7941d; }
+
+.pay-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.pay-top h5 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: var(--ox); }
+.pay-ico {
+  width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; font-size: 1.25rem; color: #fff;
+  background: var(--brand);
+  box-shadow: 0 6px 14px rgba(0, 33, 71, .22);
+}
+.pay-type {
+  margin-left: auto; font-size: .68rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--brand); border: 1px solid var(--brand);
+  border-radius: 30px; padding: 3px 12px;
+}
+
+.pay-card dl { display: grid; grid-template-columns: 130px 1fr; row-gap: 10px; margin: 0 0 18px; }
+.pay-card dt { font-size: .72rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #64748b; align-self: center; }
+.pay-card dd { margin: 0; color: #1e293b; }
+.pay-num { font-family: 'Courier New', monospace; font-size: 1.08rem; font-weight: 700; letter-spacing: 1px; color: var(--ox); word-break: break-all; }
+
+.pay-copy {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--ox); background: transparent;
+  border: 2px solid var(--ox); border-radius: 4px;
+  padding: 9px 18px; cursor: pointer;
+  transition: all .3s ease;
+}
+.pay-copy:hover { background: var(--ox); color: #e6c987; }
+.pay-copy.ok { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+.pay-warn {
+  max-width: 640px; margin: 36px auto 0; text-align: center;
+  font-family: Georgia, serif; font-style: italic; color: #475569;
+}
+.pay-warn i { color: var(--gold); margin-right: 8px; font-style: normal; }
+
+@media (max-width: 576px) {
+  .pay { padding: 60px 0; }
+  .pay-card { padding: 20px 18px; }
+  .pay-card dl { grid-template-columns: 1fr; row-gap: 2px; }
+  .pay-card dd { margin-bottom: 10px; }
+}

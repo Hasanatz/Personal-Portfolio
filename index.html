@@ -926,6 +926,125 @@
     </div>
   </div>
 </section>
+<!-- PAYMENT -->
+<section id="payment" class="pay">
+  <div class="container">
+
+    <div class="pay-head">
+      <span class="pay-kicker">Fees &amp; Payments</span>
+      <h2>Payment Methods</h2>
+      <div class="pay-rule"><i class="bi bi-wallet2"></i></div>
+      <p class="pay-sub">Please contact me before sending any payment, so that I can confirm the details with you.</p>
+    </div>
+
+    <!-- Mobile banking -->
+    <h5 class="pay-group"><i class="bi bi-phone"></i> Mobile Banking</h5>
+    <div class="row g-4 mb-5">
+
+      <div class="col-md-6">
+        <article class="pay-card bkash">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-phone-fill"></i></span><h5>bKash</h5><span class="pay-type">Personal</span></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Number</dt><dd class="pay-num" id="pn-bkash">01784849209</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-bkash"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+
+      <div class="col-md-6">
+        <article class="pay-card nagad">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-phone-fill"></i></span><h5>Nagad</h5><span class="pay-type">Personal</span></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Number</dt><dd class="pay-num" id="pn-nagad">01784849209</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-nagad"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+
+    </div>
+
+    <!-- Banks -->
+    <h5 class="pay-group"><i class="bi bi-bank2"></i> Bank Accounts</h5>
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <article class="pay-card">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-bank2"></i></span><h5>Bank Name:Islami Bank</h5></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Account Number</dt><dd class="pay-num" id="pn-b1">000xxxxxxxxx00</dd>
+            <dt>Khulna</dt><dd>Islami Bank</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-b1"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+
+      <div class="col-md-6">
+        <article class="pay-card">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-bank2"></i></span><h5>Bank Name:City Bank</h5></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Account Number</dt><dd class="pay-num" id="pn-b2">00xxxxxxxxxx00</dd>
+            <dt>Khulna</dt><dd>City Bank</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-b2"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+
+      <div class="col-md-6">
+        <article class="pay-card">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-bank2"></i></span><h5>Bank Name:Midland Bank</h5></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Account Number</dt><dd class="pay-num" id="pn-b3">000xxxxxx00</dd>
+            <dt>Khulna</dt><dd>Midland Bank</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-b3"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+
+      <div class="col-md-6">
+        <article class="pay-card">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-bank2"></i></span><h5>Bank Name:Southeast Bank</h5></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Account Number</dt><dd class="pay-num" id="pn-b4">00xxxxxxxx00</dd>
+            <dt>Khulna</dt><dd>Southeast Bank</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-b4"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+       <div class="col-md-6">
+        <article class="pay-card">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-bank2"></i></span><h5>Bank Name:Dutch-Bangla Bank</h5></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Account Number</dt><dd class="pay-num" id="pn-b3">000xxxxxxxxx0</dd>
+            <dt>Dhaka</dt><dd>Dutch-Bangla Bank</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-b3"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+       <div class="col-md-6">
+        <article class="pay-card">
+          <div class="pay-top"><span class="pay-ico"><i class="bi bi-bank2"></i></span><h5>Bank Name:Agrani Bank</h5></div>
+          <dl>
+            <dt>Account Name</dt><dd>Hasanat Kazi</dd>
+            <dt>Account Number</dt><dd class="pay-num" id="pn-b3">0xxxxxxxxx000</dd>
+            <dt>Bagerhat</dt><dd>Agrani Bank</dd>
+          </dl>
+          <button class="pay-copy" data-copy="pn-b3"><i class="bi bi-clipboard"></i> Copy Number</button>
+        </article>
+      </div>
+
+    </div>
+
+    <p class="pay-warn"><i class="bi bi-shield-check"></i> After sending a payment, please message me the transaction ID to confirm.</p>
+
+  </div>
+</section>
 <!-- FOOTER -->
 <footer>
   <div class="container">
@@ -967,6 +1086,26 @@
       e.preventDefault();
       this.classList.add('was-validated');
     }
+  });
+</script>
+<script>
+  document.querySelectorAll('.pay-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = document.getElementById(btn.dataset.copy).textContent.trim();
+      var done = function () {
+        var old = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check2"></i> Copied';
+        btn.classList.add('ok');
+        setTimeout(function () { btn.innerHTML = old; btn.classList.remove('ok'); }, 1800);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var t = document.createElement('textarea');
+        t.value = text; document.body.appendChild(t); t.select();
+        document.execCommand('copy'); document.body.removeChild(t); done();
+      }
+    });
   });
 </script>
 </body>
