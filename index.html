@@ -922,7 +922,6 @@
           </form>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -974,10 +973,13 @@
           <div class="pay-top"><span class="pay-ico"><i class="bi bi-bank2"></i></span><h5>Bank Name:Islami Bank</h5></div>
           <dl>
             <dt>Account Name</dt><dd>Hasanat Kazi</dd>
-            <dt>Account Number</dt><dd class="pay-num" id="pn-b1">000xxxxxxxxx00</dd>
+            <dt>Account Number</dt><dd class="pay-num" id="pn-b1">012xxxxxxxx00</dd>
+            
             <dt>Khulna</dt><dd>Islami Bank</dd>
+            <dt>Routing Number</dt><dd>12xxxxxxx19</dd>
+            
           </dl>
-          <button class="pay-copy" data-copy="pn-b1"><i class="bi bi-clipboard"></i> Copy Number</button>
+          <button class="pay-copy" data-all="1"><i class="bi bi-files"></i> Copy All Details</button>
         </article>
       </div>
 
@@ -988,8 +990,9 @@
             <dt>Account Name</dt><dd>Hasanat Kazi</dd>
             <dt>Account Number</dt><dd class="pay-num" id="pn-b2">00xxxxxxxxxx00</dd>
             <dt>Khulna</dt><dd>City Bank</dd>
+            <dt>Routing Number</dt><dd>12xxxxxxx19</dd>
           </dl>
-          <button class="pay-copy" data-copy="pn-b2"><i class="bi bi-clipboard"></i> Copy Number</button>
+          <button class="pay-copy" data-all="1"><i class="bi bi-files"></i> Copy All Details</button>
         </article>
       </div>
 
@@ -1000,8 +1003,9 @@
             <dt>Account Name</dt><dd>Hasanat Kazi</dd>
             <dt>Account Number</dt><dd class="pay-num" id="pn-b3">000xxxxxx00</dd>
             <dt>Khulna</dt><dd>Midland Bank</dd>
+            <dt>Routing Number</dt><dd>12xxxxxxx19</dd>
           </dl>
-          <button class="pay-copy" data-copy="pn-b3"><i class="bi bi-clipboard"></i> Copy Number</button>
+          <button class="pay-copy" data-all="1"><i class="bi bi-files"></i> Copy All Details</button>
         </article>
       </div>
 
@@ -1012,8 +1016,9 @@
             <dt>Account Name</dt><dd>Hasanat Kazi</dd>
             <dt>Account Number</dt><dd class="pay-num" id="pn-b4">00xxxxxxxx00</dd>
             <dt>Khulna</dt><dd>Southeast Bank</dd>
+            <dt>Routing Number</dt><dd>12xxxxxxx19</dd>
           </dl>
-          <button class="pay-copy" data-copy="pn-b4"><i class="bi bi-clipboard"></i> Copy Number</button>
+          <button class="pay-copy" data-all="1"><i class="bi bi-files"></i> Copy All Details</button>
         </article>
       </div>
        <div class="col-md-6">
@@ -1023,8 +1028,9 @@
             <dt>Account Name</dt><dd>Hasanat Kazi</dd>
             <dt>Account Number</dt><dd class="pay-num" id="pn-b3">000xxxxxxxxx0</dd>
             <dt>Dhaka</dt><dd>Dutch-Bangla Bank</dd>
+            <dt>Routing Number</dt><dd>12xxxxxxx19</dd>
           </dl>
-          <button class="pay-copy" data-copy="pn-b3"><i class="bi bi-clipboard"></i> Copy Number</button>
+         <button class="pay-copy" data-all="1"><i class="bi bi-files"></i> Copy All Details</button>
         </article>
       </div>
        <div class="col-md-6">
@@ -1034,8 +1040,9 @@
             <dt>Account Name</dt><dd>Hasanat Kazi</dd>
             <dt>Account Number</dt><dd class="pay-num" id="pn-b3">0xxxxxxxxx000</dd>
             <dt>Bagerhat</dt><dd>Agrani Bank</dd>
+            <dt>Routing Number</dt><dd>12xxxxxxx19</dd>
           </dl>
-          <button class="pay-copy" data-copy="pn-b3"><i class="bi bi-clipboard"></i> Copy Number</button>
+          <button class="pay-copy" data-all="1"><i class="bi bi-files"></i> Copy All Details</button>
         </article>
       </div>
 
@@ -1091,7 +1098,21 @@
 <script>
   document.querySelectorAll('.pay-copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var text = document.getElementById(btn.dataset.copy).textContent.trim();
+      var card = btn.closest('.pay-card');
+      var text;
+
+      if (btn.hasAttribute('data-all')) {
+        // copy everything on the card
+        var lines = [card.querySelector('h5').textContent.replace('Bank Name:', '').trim()];
+        card.querySelectorAll('dl dt').forEach(function (dt) {
+          lines.push(dt.textContent.trim() + ': ' + dt.nextElementSibling.textContent.trim());
+        });
+        text = lines.join('\n');
+      } else {
+        // copy only the one number
+        text = document.getElementById(btn.dataset.copy).textContent.trim();
+      }
+
       var done = function () {
         var old = btn.innerHTML;
         btn.innerHTML = '<i class="bi bi-check2"></i> Copied';
